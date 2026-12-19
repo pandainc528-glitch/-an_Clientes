@@ -1,0 +1,32 @@
+{
+  "name": "com.deliverysystem.cliente",
+  "displayName": "Delivery System",
+  "version": "1.0.0",
+  "description": "Aplicación móvil del cliente (Cordova + Firebase)",
+  "private": true,
+  "scripts": {
+    "sync": "node sync-www.mjs",
+    "serve": "node sync-www.mjs && node serve.mjs",
+    "android:run": "node sync-www.mjs && cordova run android",
+    "android:debug": "node sync-www.mjs && cordova build android --debug",
+    "android:release": "node sync-www.mjs && cordova build android --release",
+    "test:functions": "npm --prefix functions test",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-delivery \"node --test test/rules.test.mjs\""
+  },
+  "devDependencies": {
+    "cordova": "^13.0.0",
+    "cordova-android": "^15.1.0",
+    "cordova-plugin-geolocation": "^5.0.0",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.5.1",
+    "firebase-tools": "^16.0.1"
+  },
+  "cordova": {
+    "platforms": [
+      "android"
+    ],
+    "plugins": {
+      "cordova-plugin-geolocation": {}
+    }
+  }
+}

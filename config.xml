@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.deliverysystem.cliente" version="1.0.0"
+        xmlns="http://www.w3.org/ns/widgets"
+        xmlns:cdv="http://cordova.apache.org/ns/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android">
+  <name>Delivery System</name>
+  <description>Aplicación del cliente de Delivery System: catálogo, carrito, direcciones y pedidos.</description>
+  <author email="soporte@example.com" href="https://example.com">Delivery System</author>
+
+  <content src="index.html" />
+
+  <!-- Enlaces externos (p. ej. atribución de OpenStreetMap) se abren en el navegador del sistema. -->
+  <allow-intent href="https://*/*" />
+  <allow-intent href="tel:*" />
+
+  <!-- Orígenes que la app consume (la política efectiva de red la define el CSP de index.html). -->
+  <access origin="https://*.googleapis.com" />
+  <access origin="https://*.cloudfunctions.net" />
+  <access origin="https://www.gstatic.com" />
+  <access origin="https://unpkg.com" />
+  <access origin="https://*.openstreetmap.org" />
+
+  <!-- La app se sirve desde https://localhost (necesario para ES Modules e IndexedDB de Firebase Auth). -->
+  <preference name="scheme" value="https" />
+  <preference name="hostname" value="localhost" />
+  <preference name="DisallowOverscroll" value="true" />
+  <preference name="Orientation" value="portrait" />
+
+  <platform name="android">
+    <preference name="android-minSdkVersion" value="24" />
+    <preference name="AndroidPersistentFileLocation" value="Internal" />
+    <!-- Permisos de ubicación: solo para el botón "Usar mi ubicación" al guardar una dirección. -->
+    <config-file target="AndroidManifest.xml" parent="/manifest">
+      <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+      <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    </config-file>
+  </platform>
+</widget>
